@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Next.js Skeleton
 
-## Getting Started
+A starter for Next.js apps that need a login flow and a ready-made data layer. It combines the App Router, NextAuth and RTK Query.
 
-First, run the development server:
+## Tech stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Next.js 14 (App Router) and React 18
+- NextAuth 4 (credentials provider, JWT sessions)
+- Redux Toolkit and RTK Query
+- Tailwind CSS 3
+
+## What's included
+
+- Credentials sign-in with a custom login page
+- A protected dashboard page, guarded by a `withAuth` wrapper
+- A shared RTK Query API slice to add your endpoints to
+- Session and Redux providers wired into the root layout
+
+## Project structure
+
+```
+app/
+  api/auth/[...nextauth]/   NextAuth configuration
+  login/                    Login page
+  dashboard/                Protected page
+components/                 Nav, providers and the withAuth wrapper
+features/
+  apiSlice/                 Base RTK Query API
+  auth/                     Session query
+  store.js                  Redux store
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+git clone https://github.com/shaheen2013/nextjs-auth-rtk-boilerplate.git
+cd nextjs-auth-rtk-boilerplate
+yarn install
+yarn dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Open http://localhost:3000 and sign in with the demo account:
 
-## Learn More
+| Email | Password |
+| --- | --- |
+| `john@example.com` | `1234` |
 
-To learn more about Next.js, take a look at the following resources:
+## Environment variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Create `.env.local`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+```
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=replace-with-a-long-random-string
+```
 
-## Deploy on Vercel
+`NEXT_PUBLIC_APP_BACKEND_URL` sets the base URL of the API slice (default `http://localhost:3000`). The session query uses the same slice, so see the notes below before changing it.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Before using it in a real project
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- Replace the hard-coded demo user in `app/api/auth/[...nextauth]/route.js` with a real user store and hashed passwords.
+- The API slice sends a `Bearer` header, but the demo login issues no access token. Add `token.access_token` to the session when you connect a backend.
+- To point the API slice at an external backend, first give the session query its own base URL, or `/api/auth/session` will be requested from that backend.
+- Page protection runs on the client only. Add server-side checks or middleware for sensitive pages.
