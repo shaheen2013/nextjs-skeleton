@@ -33,8 +33,8 @@ features/
 ## Getting started
 
 ```bash
-git clone https://github.com/shaheen2013/nextjs-auth-rtk-boilerplate.git
-cd nextjs-auth-rtk-boilerplate
+git clone https://github.com/shaheen2013/nextjs-skeleton.git
+cd nextjs-skeleton
 yarn install
 yarn dev
 ```
